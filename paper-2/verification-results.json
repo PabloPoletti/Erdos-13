@@ -1,0 +1,13 @@
+{
+  "records": 177,
+  "open": 88,
+  "point": 89,
+  "periodCount": 2556,
+  "phaseChecks": 44887,
+  "intervalOrderChecks": 14956,
+  "openMin": "161883367/360000000000",
+  "pointMin": "555389827/35156250000",
+  "smallGap": "343931/62900000",
+  "etaMin": "787231/43520000000",
+  "verdict": "PASS frozen exact certificate rows; no search or optimizer"
+}
