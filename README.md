@@ -1,23 +1,40 @@
 # Erdős Problem 13 — exact-r divisibility sets
 
-Public research publications and reproducibility material by **Pablo Poletti**, independent researcher, Argentina ([ORCID](https://orcid.org/0009-0007-7316-868X)).
+Public preprints and reproducibility materials by **Pablo Poletti**, independent researcher, Argentina. [ORCID](https://orcid.org/0009-0007-7316-868X).
 
-This repository concerns the exact-`r` variant of [Erdős Problem 13](https://www.erdosproblems.com/13), with repetitions permitted among the strictly larger summands. It does **not** claim a solution to the original two-summand problem, which was settled by Bedert, or to the general additive-error question already addressed by Jordan's reported formal result.
+This collection concerns the exact-r variant of [Erdős Problem 13](https://www.erdosproblems.com/13), with repetitions permitted among strictly larger summands. It does not claim a new solution to the original two-summand problem (settled by Bedert), or to the general additive-error question addressed by Jordan's reported formal result.
 
-## Preprints
+## Publications
 
-| Paper | Title | Public preprint |
+| Paper | Title | Preprint and materials |
 | --- | --- | --- |
-| 1 | Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half | [alphaXiv](https://www.alphaxiv.org/abs/2612.divisible-sum-free-extremal-configurations) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24760882) |
-| 2 | Effective density descent and eventual sharpness for large-arity divisibility sets | [alphaXiv](https://www.alphaxiv.org/abs/2612.large-arity-divisibility-density-descent) · [Reproducibility](paper-2/) |
-| 3 | Enumeration and analytic limits for near-extremal divisibility sets in the upper half | [alphaXiv](https://www.alphaxiv.org/abs/2612.near-extremal-divisibility-set-enumeration) |
+| 1 · 2026-12-02 | Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half | [PDF](paper-1/Poletti-sharp-bounds.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24760882) · [alphaXiv](https://www.alphaxiv.org/abs/2612.divisible-sum-free-extremal-configurations) · [Details](paper-1/) |
+| 2 · 2026-12-04 | Effective density descent and eventual sharpness for large-arity divisibility sets | [PDF](paper-2/Poletti-density-descent-R4.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.large-arity-divisibility-density-descent) · [Reproducibility](paper-2/) |
+| 3 · 2026-12-04 | Enumeration and analytic limits for near-extremal divisibility sets in the upper half | [alphaXiv and PDF](https://www.alphaxiv.org/abs/2612.near-extremal-divisibility-set-enumeration) · [LaTeX source](paper-3/Poletti-near-extremal-R7.tex) · [Details](paper-3/) |
 
-The three preprints are AI-assisted, with AI use disclosed. They have undergone AI-assisted audits, not independent academic peer review, and no complete Lean verification is claimed.
+- **Paper 1:** sharp upper-half bounds, extremal configurations and stability for r ≥ 3. Included in the [Erdős Problems AI library](https://github.com/plasma-ai/erdos/tree/main/library/integer_sequences/poletti_2026_sharp_bounds_extremal_configurations_divisible_sum_free_sets_upper_half).
+- **Paper 2:** eventual global sharpness for r ≥ 16, with an effective threshold; combines finite rational exclusion with density descent.
+- **Paper 3:** near-extremal enumeration, numerical semigroups and analytic counting limits.
 
-## Paper 2 — exact certificates
+## Reproduce Paper 2
 
-The frozen bank of 177 rational certificates and its exact-arithmetic verifier are documented in [paper-2](paper-2/). These are the files identified by SHA-256 in the manuscript. No optimizer or certificate generation is required to run the verification.
+The frozen bank and verifier identified by SHA-256 in the manuscript are provided in [paper-2/](paper-2/).
 
-## Scope
+```sh
+git clone https://github.com/PabloPoletti/Erdos-13.git
+cd Erdos-13/paper-2
+sha256sum -c SHA256SUMS
+node verify-frozen149.mjs certificates149.json
+```
 
-Only the three preprints and directly relevant publication and reproducibility material belong here. Please cite the corresponding preprint when referring to its mathematical results.
+The archived run used Node.js v22.23.5 and verified all **177** rational certificates (88 open cells and 89 singleton cuts). The [expected result](paper-2/verification-results.json) records the exact checks. No optimizer or external dependency is required. The computation verifies the finite component only; it does not automatically prove the full manuscript.
+
+## Research status and scope
+
+All three articles are AI-assisted preprints. AI use is disclosed in the manuscripts. They have undergone AI-assisted mathematical and computational audits, not independent academic peer review. No complete Lean proof is claimed for these papers. Only the three preprints and directly associated publication/reproducibility materials are included here.
+
+## Citation and rights
+
+See [BibTeX references](publications.bib). Cite the corresponding preprint and, when using the certificate files, the specific Git commit of this repository.
+
+Paper 1 is available under CC BY 4.0 through Zenodo. The other manuscripts retain their respective publication terms; no additional blanket license is asserted for the code or data. Please consult the author for licensing questions.

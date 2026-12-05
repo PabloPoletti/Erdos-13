@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,needspace}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdfauthor={Pablo Poletti},pdfsubject={Combinatorial number theory},pdfkeywords={divisibility, enumeration, numerical semigroups, stability},pdftitle={Enumeration and analytic limits for near-extremal divisibility sets in the upper half}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PR}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\step}[1]{\par\Needspace{4\baselineskip}\smallskip\noindent\textbf{#1.}\par\smallskip}
+\title{Enumeration and analytic limits for near-extremal divisibility sets in the upper half}
+\author{BSc Pablo Poletti\\Independent researcher, Argentina\\\href{mailto:lic.poletti@gmail.com}{\texttt{lic.poletti@gmail.com}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an integer $r\ge3$, we count finite sets $A$ of positive integers with maximum $M$, contained in $(M/2,M]$, in which no member divides a sum of exactly $r$ strictly larger members, with repetitions allowed. Write $Q=\lceil M/(r+1)\rceil$ and $d=Q-|A|$. Using the upper-half stability theorem, we give an exact formula for the number of such sets when $M\ge128r^2(r+1)$ and $0\le d\le M/(2r^2(r+1))$. The formula encodes each set by two finite boundary windows and a choice of middle omissions. For fixed deficit it yields eventual counting polynomials, their leading terms and an effective coefficient algorithm. For $r\ge2d+3$ it admits a representation indexed by numerical semigroups. For fixed $r$ and residue $s=(r+1)Q-M$, when $Q\to\infty$, $d\le M/(2r^2(r+1))$ and $d/Q\to p\in[0,1/(2r^2)]$, the count divided by $\binom{Q-1}{d}$ converges to an analytic function given by a normally convergent pattern series. In particular, if $d=o(Q)$, asymptotically almost all counted sets are subsets of an extremal set. The proofs do not require an unrestricted exact bound or computational certificates.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification:} 11B75, 05A15, 11P70.\par
+\noindent\textbf{Keywords:} divisibility, extremal sets, enumeration, numerical semigroups, stability, generating functions.
+
+\section{Introduction}
+Erd\H{o}s and S\'ark\"ozy \cite{es} studied sequences in which no term divides the sum of two larger terms. The finite problem is recorded as Problem~13 in the Erd\H{o}s Problems catalogue \cite{catalogue}. With repetitions permitted, Bedert \cite[Theorem~2]{bedert} proved the sharp bound $\lceil N/3\rceil$ for sufficiently large $N$. Erd\H{o}s later discussed both the condition with at most $r$ summands and the condition with exactly $r$ summands \cite[Section~4, p.~42]{erdos}. We use the latter convention, with repetitions permitted. The modern formulation recorded in \cite{catalogue} asks for an additive-error bound of the form $N/(r+1)+O_r(1)$. A formalized proof of that bound has been reported at Conjectures.io \cite{jordan}. For sets in the upper half, the earlier work \cite[Theorems~1 and~2]{poletti} gives the exact ceiling, classifies the equality cases at fixed maximum, and controls the number of holes in sufficiently dense sets.
+
+The companion paper \cite[Theorem~7]{poletti2} proves effective global stability for $r\ge16$, giving the upper-half containment needed to apply our enumeration to unrestricted sets in a reduced near-extremal window (Section~6).
+
+Here we use this structural information to ask an enumerative question. For fixed maximum $M$, how many admissible upper-half sets have a prescribed deficit from the sharp bound?
+
+The starting point is that stability confines the least element of a near-extremal set to a short interval. We separate elements below the extremal interval from omissions near its top. When the divisor lies below the extremal interval, the only possible forbidden sum depends on the top window; omissions in the intervening interval are free. This is the basis of the exact boundary formula (Theorem~\ref{kernel}).
+
+For fixed deficit, the formula gives eventual polynomials and, when the arity is large enough, a representation by numerical semigroups. When the deficit grows proportionally to the extremal cardinality, the same description yields a normalized analytic limit. These two regimes are treated separately.
+
+The passage from stability to counting is familiar in additive combinatorics; see, for example, the work on sum-free subsets of abelian groups \cite{alon}. The objects and forbidden configurations here are different. Numerical semigroups provide another related enumerative setting. Singhal \cite{singhal} studies the genus distribution as the Frobenius number grows, and Li \cite{li} counts semigroups by Frobenius number, multiplicity and depth. Our semigroup formula instead uses bounded Frobenius numbers to index boundary patterns, with binomial weights accounting for the free omissions. The normalized limit in Section~5 has a related pattern-series form, but concerns the deficit in a finite divisibility set rather than the genus of a semigroup.
+
+All counts are at fixed actual maximum, not fixed ambient interval. Section~2 establishes the common hypotheses and the geometry of the two windows. Sections~3--5 then give the boundary formula, fixed-deficit enumeration and analytic limit. The proofs use the upper-half theorem of \cite{poletti}, not the general additive-error theorem. Finite computations only evaluate illustrative coefficients.
+
+\Needspace{10\baselineskip}
+\section{Definitions and the upper-half input}
+Let $r\ge3$ be a fixed integer. A nonempty finite set $A\subseteq\Z_{>0}$ has property $\PR_r$ if
+\[
+ a\nmid b_1+\cdots+b_r\qquad(a,b_1,\ldots,b_r\in A,\ b_i>a\text{ for every }i).
+\]
+The $b_i$ need not be distinct; the condition concerns exactly $r$ summands, not at most $r$. The property is inherited by subsets. Integer intervals always mean their intersections with $\Z$. For a set $E$ of integers, $rE$ denotes its $r$-fold sumset, allowing repetitions.
+
+For $M\in\Z_{>0}$ write
+\[
+ Q=\left\lceil\frac{M}{r+1}\right\rceil,\quad f=M-Q,\quad
+ s=rM-(r+1)f=(r+1)Q-M\in\{0,\ldots,r\}.
+\]
+In particular, $M=(r+1)Q-s$. In the condition defining $\PR_r$ we call $a$ the pivot; a pivot $a\le f$ is called a lower pivot.
+
+Fix a nonnegative integer $d<Q$, called the deficit. Let $F_{r,s}(Q,d)$ denote the number of sets with property $\PR_r$, maximum $M$, cardinality $Q-d$, and contained in $(M/2,M]$. We use $\binom{u}{v}=0$ for integer $u\ge0$ if $v<0$ or $v>u$. The notation $\mathbf 1_{\mathcal C}$ denotes one if the condition $\mathcal C$ holds and zero otherwise.
+
+\subsection{Standing assumptions and stability}
+The parameters in Theorems~1 and~2 of \cite{poletti} are
+\[
+ T_r=128r^2(r+1),\qquad \delta_r=\frac{1}{2r^2(r+1)}.
+\]
+Throughout Sections~3--5, unless a statement imposes more specific conditions, assume that
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item $r\ge3$, $M\ge T_r$ and $0\le d\le\delta_r M$ are integers;
+\item the sets counted have property $\PR_r$, maximum $M$, cardinality $Q-d$ and are contained in $(M/2,M]$.
+\end{itemize}
+The upper-half theorem bounds their cardinality by $Q$. The equality cases are $[f+1,M]$ and, if $s=1$, $[f,M]\setminus\{M-1\}$.
+
+Its density statement says that if an admissible upper-half set has at least $(1/(r+1)-\delta_r)M$ elements, then its least element $a$ exceeds $(r-1)M/r$.
+
+Under the standing assumptions, $Q-d\ge(1/(r+1)-\delta_r)M$, so the density condition holds. When $a\le f$, put $k=f-a$ and $D=s+(r+1)k$. Since $M-D-a=ra-(r-1)M>0$, the entire window $[M-D,M]$ lies strictly above the pivot. Each orbit of the reflection $x\mapsto 2M-D-x$ must contain a hole: a pair summing to $2M-D$, together with $r-2$ copies of $M$, would violate the condition at $a$. In a singleton orbit, use the same element twice. Thus there are at least $\lceil(D+1)/2\rceil$ holes and
+\[
+ Q-d\le Q+k+1-\left\lceil\frac{D+1}{2}\right\rceil,
+ \qquad d\ge\frac{(r-1)k-1}{2}.
+\]
+It follows that all counted sets satisfy
+\begin{equation}\label{minbound}
+ \min A\ge f-J,\qquad J=\left\lfloor\frac{2d+1}{r-1}\right\rfloor.
+\end{equation}
+
+\subsection{Geometry of the windows}
+For a set with $\min A\le f$, the preceding minimum bound restricts the depth $k=f-\min A$. To separate the top and middle intervals, we will use
+\begin{equation}\label{geometry}
+ Q>s+(r+1)J,\qquad f-J>\frac{rM}{r+2}.
+\end{equation}
+These conditions are consequences of the stated hypotheses, not additional restrictions. Indeed, $J\le(M/[r^2(r+1)]+1)/(r-1)$ and $s\le r$, so
+\[
+\begin{aligned}
+ Q-s-(r+1)J
+ &\ge M\left(\frac1{r+1}-\frac1{r^2(r-1)}\right)-r-\frac{r+1}{r-1}\\
+ &\ge \frac{M}{2(r+1)}-r-2>0.
+\end{aligned}
+\]
+Similarly, $f\ge rM/(r+1)-1$ gives
+\[
+ f-J-\frac{rM}{r+2}
+ \ge \frac{rM}{2(r+1)(r+2)}-1-\frac1{r-1}>0.
+\]
+The first comparison uses $r^2(r-1)\ge2(r+1)$, and the second uses $r^3(r-1)\ge2(r+2)$. Both final inequalities follow from $M\ge128r^2(r+1)$ and $r\ge3$.
+
+\Needspace{10\baselineskip}
+\section{Finite boundary patterns}
+For a set containing an element at most $f$, the depth $k$ is the distance from $f$ to its minimum. For each $k\ge0$ put $L=s+(r+1)k$. A boundary pattern is a pair $(P,H)$, where $P\subseteq\{0,\ldots,k\}$ contains $k$, and $H\subseteq\{1,\ldots,L\}$. The lower elements are indexed by $P$ and the missing top offsets by $H$. The set of retained top offsets is $E=\{0,\ldots,L\}\setminus H$; in particular $0\in E$, since $M$ must be present. Call the pattern admissible if
+\begin{equation}\label{avoid}
+ s+(r+1)i\notin rE\qquad(i\in P).
+\end{equation}
+No pattern is admissible when $L=0$, since then the target $0$ lies in $rE$. Define its cost $j=|H|-|P|$.
+
+\begin{theorem}[Exact boundary formula]\label{kernel}
+Assume that
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item $r\ge3$, $M\ge T_r$ and $0\le d\le\delta_r M$ are integers;
+\item $Q,f,s,J$ are defined as in Section~2, and the patterns are defined above.
+\end{itemize}
+Then
+\begin{equation}\label{count}
+ F_{r,s}(Q,d)=\binom{Q-1}{d}+\sum_{\substack{(P,H)\ \text{admissible}\\0\le k\le J}}\binom{Q-L-1}{d-j}.
+\end{equation}
+Every admissible pattern satisfies $k\le j\le L-1$.
+\end{theorem}
+\Needspace{8\baselineskip}
+\begin{proof}
+We first partition the sets according to whether they contain an element at most $f$. We then identify which boundary patterns can occur and show that the middle omissions are unrestricted.
+
+\step{Step 1. Localize the pivots and encode the omissions}
+A set with no element at most $f$ is obtained by deleting $d$ elements other than $M$ from $[f+1,M]$, giving the first term. Otherwise, by \eqref{minbound}, the lower elements are precisely $f-i$ for $i\in P$, with deepest index $k\le J$. The top window $[M-L,M]$ is described by $H$, and the middle interval $[f+1,M-L-1]$ contains $Q-L-1$ positions. These intervals are disjoint by \eqref{geometry}. Counting all members shows that the number of middle omissions is $d+|P|-|H|=d-j$.
+\step{Step 2. Identify the exact local restriction}
+If a pivot $a>f$, then all sums of $r$ larger members lie strictly between $ra$ and $(r+1)a$, so they cannot be divisible by $a$. For a lower pivot $a=f-i$, \eqref{geometry} implies that the only possible divisible sum is $(r+1)a$. The offsets of its summands from $M$ must add to $rM-(r+1)a=s+(r+1)i\le L$. Hence every summand must be in the top window, strictly above $f$. Conversely, every representation of that target by $r$ retained offsets gives the forbidden sum. This is exactly \eqref{avoid}.
+
+For an admissible pattern with $k\le J$, the minimum of the reconstructed set is $f-k\ge f-J>rM/(r+2)>M/2$. It has maximum $M$ and the required cardinality whenever the number of middle omissions is valid. Thus every such choice produces a counted set, and each set determines its unique pattern and middle omissions. The binomial convention covers impossible omission counts.
+\step{Step 3. Bound the pattern cost}
+The distinct targets in \eqref{avoid} must all be missing offsets, using zero padding. Moreover, reflection at the deepest pivot forces a hole in each orbit of $e\mapsto L-e$, including its fixed point if present. Since $r\ge3$, $|H|\ge\lceil(L+1)/2\rceil\ge2k+1$. Together with $|P|\le k+1$, this gives $j\ge k$, and $j\le L-1$ follows from $|H|\le L$ and $|P|\ge1$. The counting formula follows.
+\end{proof}
+
+\paragraph{Example.} If $s=1$ and $k=0$, the only admissible pattern is $P=\{0\}$ and $H=\{1\}$. Its cost is zero and its contribution is $\binom{Q-2}{d}$, counting precisely those subsets of the shifted extremal set that contain both $f$ and $M$. The ordinary interval contributes $\binom{Q-1}{d}$. Other patterns have positive cost, so their contributions have smaller degree in $Q$ for fixed deficit.
+
+\Needspace{10\baselineskip}
+\section{Fixed deficit and numerical semigroups}
+\begin{theorem}[Leading terms]\label{leading}
+Fix integers $r\ge3$, $d\ge0$ and $0\le s\le r$. As $Q$ increases through integers, $F_{r,s}(Q,d)$ is eventually a polynomial in $Q$ of degree $d$ with leading coefficient $(1+\mathbf 1_{s=1})/d!$. If $d\ge2$, its first two degrees are given by
+\begin{align*}
+ F_{r,s}(Q,d)={}&\binom{Q-1}{d}+\mathbf 1_{s=1}\binom{Q-2}{d}\\
+ &+\mathbf 1_{s\in\{2,3\}}\binom{Q-s-1}{d-1}
+ +2\mathbf 1_{(r,s)=(3,1)}\binom{Q-6}{d-1}\\
+ &+O_{r,d}(Q^{d-2}).
+\end{align*}
+For $d=1$ the displayed formula is exact without the remainder. For $d=0$ only the first two terms occur.
+\end{theorem}
+\begin{proof}
+The finite sum \eqref{count} is a polynomial for large $Q$, and its degree is at most $d$ because $j\ge0$. The term $\binom{Q-1}{d}$ gives degree $d$.
+
+\step{Step 1. Classify cost zero}
+If $j=0$, then $k=0$, $P=\{0\}$ and $|H|=1$. The target $s$ is positive, and both $1$ and $s$ are forced holes (use $s$ copies of $1$ and zero padding, or one copy of $s$). Since $s\le r$, the only possibility is $s=1$, $H=\{1\}$. It yields the second term.
+\step{Step 2. Classify cost one}
+If $j=1$, then $k\le1$.
+
+\emph{Case (a): $k=0$.} $H=\{1,s\}$ with $s\ge2$; $s\ge4$ is impossible by representing $s$ as $2+(s-2)$ with zero padding. The possibilities $s=2,3$ both work.
+
+\emph{Case (b): $k=1$.} In this case, reflection requires $|H|\ge3$ and $|P|\le2$, so $P=\{0,1\}$, $|H|=3$, and $L\le5$. Since $0\in P$, the target $s$ must be positive, leaving only $(r,s)=(3,1)$. The three reflected pairs force $H=\{1,5,2\}$ or $\{1,5,3\}$; each avoids both targets $1,5$ under three-fold addition. These are the stated contributions.
+
+All remaining patterns have $j\ge2$ and contribute lower degrees. The listed cost-one patterns have $k\le J$ whenever $d\ge1$.
+\end{proof}
+
+\begin{theorem}[Finite coefficient algorithm]\label{coeff}
+For each fixed cost $j$, every admissible pattern satisfies
+\[
+ k\le j,\qquad (r-1)k+s\le 2j+1.
+\]
+For $r\ge\max(3,2j+2)$ only depth zero occurs, and the counts agree for any two such arities $r,r'$ and any fixed $s\in\{0,\ldots,\min(r,r')\}$.
+\end{theorem}
+\begin{proof}
+Reflection gives $L+1\le2|H|\le2(k+1+j)$; substituting $L=s+(r+1)k$ proves the second bound. The first follows from Theorem~\ref{kernel}. If $k>0$ and $r\ge2j+2$, the second bound forces $r=2j+2$, $k=1$, and $s=0$. Since the target zero belongs to $rE$, the index $0$ cannot belong to $P$. Thus $P=\{1\}$ and $|H|=j+1$, whereas reflection at depth one with $L=r+1=2j+3$ requires $|H|\ge j+2$, a contradiction. Hence $k=0$ and $s\le2j+1<r$. Any positive representation of $s$ uses at most $s$ terms, so padding by zeros makes admissibility independent of $r$.
+\end{proof}
+
+\subsection{Explicit contributions of costs two and three}
+We now collect patterns by cost rather than by depth. For fixed $r,s,j,k$, let $n_j(r,s,k)$ be the number of admissible boundary patterns of depth $k$ and cost $j$. These integers are independent of $Q$. The finite coefficient algorithm gives
+\[
+ F_{r,s}(Q,d)=\binom{Q-1}{d}+
+ \sum_{j=0}^{d}\sum_{k=0}^{j}n_j(r,s,k)
+ \binom{Q-s-(r+1)k-1}{d-j}
+\]
+for sufficiently large $Q$, with $r,s,d$ fixed. Indeed, any admissible pattern with $j\le d$ satisfies $(r-1)k+s\le2j+1\le2d+1$, so $k\le J$. Thus the cost sum introduces no additional patterns beyond \eqref{count}. Adding the cost-two terms to Theorem~\ref{leading} gives a remainder $O_{r,d}(Q^{d-3})$ for $d\ge3$, and is exact for $d=2$. Adding also cost-three terms gives a remainder $O_{r,d}(Q^{d-4})$ for $d\ge4$, and is exact for $d=3$.
+
+The following tables list the nonzero entries as triples $(s,k,n_j)$. All other entries in the allowed domain are zero. For $j=2$ the stabilized row applies for $r\ge6$, and for $j=3$ for $r\ge8$, by Theorem~\ref{coeff}.
+\Needspace{12\baselineskip}
+\begin{center}\small
+\begin{tabular}{@{}lp{0.82\linewidth}@{}}
+\toprule
+$r$ & Nonzero entries for $j=2$\\
+\midrule
+$3$ & $(0,1,2)$, $(1,1,5)$, $(1,2,2)$, $(2,1,1)$, $(3,0,1)$, $(3,1,2)$\\
+$4$ & $(0,1,2)$, $(1,1,1)$, $(2,1,2)$, $(3,0,1)$, $(4,0,1)$\\
+$5$ & $(1,1,3)$, $(3,0,1)$, $(4,0,1)$, $(5,0,2)$\\
+$\ge6$ & $(3,0,1)$, $(4,0,1)$, $(5,0,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Needspace{15\baselineskip}
+\begin{center}\small
+\begin{tabular}{@{}lp{0.82\linewidth}@{}}
+\toprule
+$r$ & Nonzero entries for $j=3$\\
+\midrule
+$3$ & $(0,1,1)$, $(0,2,2)$, $(1,1,5)$, $(1,2,12)$, $(1,3,3)$, $(2,1,3)$, $(2,2,1)$, $(3,1,8)$, $(3,2,3)$\\
+$4$ & $(0,1,4)$, $(1,1,3)$, $(1,2,2)$, $(2,1,8)$, $(3,1,1)$, $(4,0,1)$, $(4,1,1)$\\
+$5$ & $(0,1,1)$, $(1,1,10)$, $(2,1,2)$, $(3,1,3)$, $(4,0,1)$, $(5,0,3)$\\
+$6$ & $(0,1,3)$, $(1,1,2)$, $(2,1,2)$, $(4,0,1)$, $(5,0,3)$, $(6,0,1)$\\
+$7$ & $(1,1,3)$, $(4,0,1)$, $(5,0,3)$, $(6,0,1)$, $(7,0,3)$\\
+$\ge8$ & $(4,0,1)$, $(5,0,3)$, $(6,0,1)$, $(7,0,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For reproducibility, loop over $0\le k\le j$ and discard $(r-1)k+s>2j+1$. Enumerate all subsets $P\subseteq[0,k]$ containing $k$ and all $H\subseteq[1,L]$ of size $|P|+j$. Starting from $R_0=\{0\}$, compute $R_{i+1}=(R_i+E)\cap[0,L]$ for $i=0,\ldots,r-1$, and increment the count exactly when every target $s+(r+1)v$ ($v\in P$) is absent from $R_r$. Truncation is exact because the summands are nonnegative. This finite algorithm uses only integer arithmetic and determines all the displayed entries, including zeros and the first stabilized arity. An equivalent implementation, \texttt{check\_cost\_tables.py}, is included in the accompanying reproducibility package, together with a SHA-256 manifest and the recorded verification output.
+
+For instance, for $r=3$, $s=1$ and $d=2$ the contribution of costs zero, one and two gives
+\[
+ F_{3,1}(Q,2)=\binom{Q-1}{2}+\binom{Q-2}{2}+2(Q-6)+5+2
+ =Q^2-2Q-1
+\]
+for sufficiently large $Q$. The terms $5+2$ come from the entries $(1,1,5)$ and $(1,2,2)$ in the cost-two table for $r=3$.
+
+\Needspace{8\baselineskip}
+\subsection{A representation by numerical semigroups}
+A numerical semigroup is an additive submonoid of the nonnegative integers with finite complement. Its genus $g(S)$ is the number of missing nonnegative integers, and its Frobenius number is the largest missing integer when the complement is nonempty. Write $\mu_s(S)$ for the number of positive indecomposable members at most $s$; indecomposable means not expressible as a sum of two positive members of $S$. These indecomposable members belong to the unique minimal generating system, a standard fact of numerical semigroup theory \cite{rosales}.
+
+\begin{theorem}[Semigroup formula]\label{semigroup}
+Fix integers $d\ge0$, $r\ge2d+3$ and $0\le s\le r$. For sufficiently large integer $Q$,
+\begin{equation}\label{semi}
+ F_{r,s}(Q,d)=\binom{Q-1}{d}+\sum_{\substack{S:\ \mathrm{Frob}(S)=s\\g(S)\le d+1}}\binom{Q-1-g(S)-\mu_s(S)}{d+1-g(S)}.
+\end{equation}
+The second term is zero for $s=0$ or $s>2d+1$. Here a Frobenius number is defined only when the complement is nonempty; no numerical semigroup has Frobenius number zero, since every numerical semigroup contains zero.
+\end{theorem}
+\begin{proof}
+\step{Step 1. Pass from offsets to semigroups}
+Since $r\ge2d+3$, we have $J=\lfloor(2d+1)/(r-1)\rfloor=0$, so the only optional lower member is $f$. If $f$ is present and the pattern contributes, then $s\ge1$ (otherwise its target is zero) and $j=|H|-1\le d$. Reflection gives $|H|\ge\lceil(s+1)/2\rceil$; hence $1\le s\le2d+1\le r$. Since $r\ge s$, a positive representation of $s$ by offsets can always be padded with zeros to exactly $r$ terms. Thus the retained positive offsets $E^+=E\setminus\{0\}$ generate a monoid avoiding $s$. They determine a unique numerical semigroup $S=\langle E^+\rangle\cup[s+1,\infty)$ with Frobenius number $s$. Here $\langle E^+\rangle$ denotes the additive monoid generated by $E^+$, including zero.
+\step{Step 2. Count generating subsets and middle omissions}
+Conversely, for fixed $S$, the subsets of $S\cap[1,s]$ generating its truncated part are exactly those containing every positive indecomposable element at most $s$. Necessity follows from indecomposability, and sufficiency follows by induction on the size of the generated integer. There are $s-g(S)-\mu_s(S)$ optional elements. If $k'$ of them are omitted, the total top omissions are $g(S)+k'$ and the required middle omissions are $d+1-g(S)-k'$. Thus the contribution of $S$ is
+\[
+ \sum_{k'=0}^{s-g(S)-\mu_s(S)}
+ \binom{s-g(S)-\mu_s(S)}{k'}
+ \binom{Q-s-1}{d+1-g(S)-k'}.
+\]
+Vandermonde's identity gives the summand of \eqref{semi}. Every contributing depth-zero pattern determines exactly one $S$, so the formula follows.
+
+Finally, reflection about $s/2$ forces at least $\lceil(s+1)/2\rceil$ gaps in any numerical semigroup with Frobenius number $s$: two members summing to $s$ would contradict closure. Hence $g(S)\le d+1$ is impossible for $s>2d+1$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{An analytic limit at proportional deficit}
+The fixed-deficit polynomials describe one regime of the count. We next allow $d$ to vary with $Q$ and compare the number of sets with the number of subsets of the ordinary extremal interval.
+
+For fixed $r,s$, use every admissible pattern of finite depth, without the cutoff $J$, to define
+\begin{equation}\label{series}
+ Z_{r,s}(z)=1+\sum_{(P,H)\ \text{admissible}} z^j(1-z)^{L-j}.
+\end{equation}
+\begin{theorem}[Analytic counting limit]\label{analytic}
+Fix integers $r\ge3$ and $0\le s\le r$. The series \eqref{series} converges normally for $|z|\le2/15$ and defines an analytic function on $|z|<2/15$.
+
+Assume that, along a sequence of integer pairs $(Q,d)$,
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item $Q\to\infty$ and $M=(r+1)Q-s\ge T_r$;
+\item $0\le d\le\delta_r M$ and $d/Q\to p$.
+\end{itemize}
+Then $0\le p\le1/(2r^2)$ and
+\[
+ \lim_{Q\to\infty}\frac{F_{r,s}(Q,d)}{\binom{Q-1}{d}}=Z_{r,s}(p).
+\]
+The proportion of the counted sets that are subsets of an extremal set at maximum $M$ tends to
+\[
+ \frac{1+\mathbf 1_{s=1}(1-p)}{Z_{r,s}(p)}.
+\]
+\end{theorem}
+\Needspace{8\baselineskip}
+\begin{proof}
+The argument has two parts: control the total weight at each depth, then pass to the limit using that control. The same estimate also gives analyticity and the proportion of extremal subsets.
+
+\step{Step 1. A summable bound using reflection}
+For $x>0$ with $t=2x+x^2<1$, at any depth $k\ge1$, the retained offset $0$ forces $L\in H$. If $L$ is even, the fixed point $L/2$ must also be absent. Every other pair of reflected offsets must contain a hole. Therefore the sum of the weights $x^{|H|}$ over all hole sets satisfying just these reflection conditions equals
+\[
+ x\,t^{\lfloor(L-1)/2\rfloor}x^{\mathbf 1_{L\text{ even}}}.
+\]
+The sum of $x^{-|P|}$ over all lower offset sets containing $k$ equals $x^{-1}(1+x^{-1})^k$. Dropping the other admissibility conditions and using $L\ge(r+1)k$ gives
+\begin{equation}\label{depth}
+ \sum_{\text{admissible patterns of depth }k}x^j
+ \le t^{-1}\left[(1+x^{-1})t^{(r+1)/2}\right]^k.
+\end{equation}
+Here we used $\lfloor(L-1)/2\rfloor\ge (r+1)k/2-1$ and $0<t<1$ (which also implies $x<1$).
+\step{Step 2. The limit of the finite sums}
+Let $B=\binom{Q-1}{d}$. For fixed $L,j$, the ratio $\binom{Q-L-1}{d-j}/B$ tends to $p^j(1-p)^{L-j}$: this follows from the falling-factorial identity
+\[
+ \frac{\binom{Q-L-1}{d-j}}{\binom{Q-1}{d}}
+ =\frac{(d)_j(Q-1-d)_{L-j}}{(Q-1)_L},
+\]
+where $(u)_v=u(u-1)\cdots(u-v+1)$ and $(u)_0=1$. For $j>d$ the ratio is zero. Otherwise, since $Q-L-1\ge0$, dropping the top-window restriction gives
+\[
+ \frac{\binom{Q-L-1}{d-j}}{B}
+ \le \frac{\binom{Q-1}{d-j}}{\binom{Q-1}{d}}
+ =\prod_{i=0}^{j-1}\frac{d-i}{Q-d+i}
+ \le \left(\frac{d}{Q-d}\right)^j.
+\]
+For $j=0$ the product is empty and equals one.
+
+Since $d/Q\le1/(2r^2)\le1/18$, the ratio is at most $(1/17)^j$. At $x=1/17$, $t=35/289$ and the geometric base in \eqref{depth} is at most $22050/83521<1$. Depth zero is a finite sum.
+
+Thus the finite ratios are dominated by a summable bound independent of $Q$ and $d$. For $p>0$ every fixed depth is eventually included. For $p=0$, any omitted positive-depth patterns have zero limiting weight because $j\ge k$. Hence passage to the limit in \eqref{count} is justified by dominated convergence.
+\step{Step 3. Analyticity}
+For $|z|\le x=2/15$, put $y=x/(1+x)$. Each absolute weight is bounded by $(1+x)^L y^j$. Applying \eqref{depth} at $y$ and using $L=s+(r+1)k$, the geometric base is at most
+\[
+ (1+y^{-1})(2y+y^2)^2(1+x)^4
+ =x(1+2x)(2+3x)^2=1824/1875<1.
+\]
+The maximum is at $r=3$ because $(2y+y^2)(1+x)^2=x(2+3x)<1$. The remaining factors are independent of $k$. Normal convergence follows. The radius $2/15$ is sufficient and is not claimed optimal.
+\step{Step 4. Count the extremal subfamilies}
+Property $\PR_r$ is inherited by subsets. Among sets with maximum $M$ and size $Q-d$, the ordinary extremal interval contributes $B$ sets. If $s=1$, the shifted family contributes a further $\binom{Q-2}{d}$ disjoint sets containing $f$ (those not containing $f$ have already been counted). Dividing by $B$ gives a limit of $1+\mathbf 1_{s=1}(1-p)$, proving the proportion formula. The denominator is positive since $Z_{r,s}(p)\ge1$ in the stated real range.
+\end{proof}
+\Needspace{12\baselineskip}
+\begin{corollary}\label{smallp}
+As $p\to0$,
+\begin{align*}
+ Z_{r,s}(p)={}&1+\mathbf 1_{s=1}(1-p)
+ +\mathbf 1_{s\in\{2,3\}}p(1-p)^{s-1}\\
+ &+2\mathbf 1_{(r,s)=(3,1)}p(1-p)^4+O_r(p^2).
+\end{align*}
+For fixed $r$, along every sequence in the stated upper-half setting with $Q\to\infty$ and $d=o(Q)$, the proportion of the counted sets that are subsets of an extremal set at maximum $M$ tends to one, even when $s$ varies.
+\end{corollary}
+\begin{proof}
+The pattern classification in Theorem~\ref{leading} identifies all terms with cost zero or one. Normal convergence on a fixed disk, and the fact that each remaining term vanishes to order at least two at zero, bound their sum by $O_r(p^2)$. At $p=0$ the limit in Theorem~\ref{analytic} is $1+\mathbf 1_{s=1}$, the same as the numerator of the proportion formula. If $s$ varies, any subsequence on which the asserted proportion stays away from one has a further subsequence with constant $s$, since $0\le s\le r$. This contradicts the fixed-$s$ limit.
+\end{proof}
+\begin{corollary}[Uniform small-deficit error]\label{uniform}
+Let $B=\binom{Q-1}{d}$ and $x=d/(Q-d)$. Under the hypotheses of Theorem~\ref{kernel}, for $0\le x\le1/17$ the contribution of all patterns of cost at least two is at most $K_r x^2 B$, for a finite constant $K_r$ depending only on $r$.
+\end{corollary}
+\begin{proof}
+The proof of the analytic limit bounds each normalized contribution by $x^j$. At $x_0=1/17$, the depth estimate \eqref{depth} has a geometric base strictly below one for $r\ge3$. Thus the constant
+\[
+ S_r=\max_{0\le s\le r}\sum_{(P,H)\ {\rm admissible}}x_0^j
+\]
+is finite, including depth zero. For $j\ge2$, $x^j\le (x/x_0)^2 x_0^j$. Summation proves the claim with $K_r=289 S_r$. The bound is uniform in $Q,d,s$; the finite cutoff at depth $J$ can only reduce the sum.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Scope and further questions}
+The proofs give enumeration throughout the stability window of the upper-half theorem. They do not establish that the same window holds for arbitrary subsets of $[1,M]$. Conditionally, if a global stability theorem asserts upper-half containment whenever $M\ge M_*$ and $|A|\ge(1/(r+1)-\varepsilon)M$ for some fixed $\varepsilon>0$, then every formula here also counts arbitrary admissible subsets of $[1,M]$ with maximum $M$, provided $M\ge\max(T_r,M_*)$ and $d\le\min(\delta_r,\varepsilon)M$. Indeed $Q-d\ge(1/(r+1)-\varepsilon)M$. For the proportional limit the sequence must stay within this reduced density range. Such a global theorem is not an input to the upper-half counting proofs.
+
+For $r\ge16$ this conditional transfer is available unconditionally from \cite[Theorem~7]{poletti2}. Take $M_*=M_0(r)$ and $\varepsilon=\varepsilon_0(r)$ from that theorem, where $\varepsilon_0(r)\le\delta_r/2$. Then, for $M\ge\max\{T_r,M_0(r)\}$ and $0\le d\le\varepsilon_0(r)M$, the function $F_{r,s}(Q,d)$ counts all $\PR_r$ sets of maximum $M$ and size $Q-d$, without imposing upper-half containment. The same interpretation applies to the proportional-deficit limit along sequences satisfying this reduced window. In particular, for fixed $r\ge16$ and fixed deficit, it applies for all sufficiently large maxima. No such global transfer is asserted here for $3\le r<16$.
+
+Other questions include more efficient computation of the coefficients of $Z_{r,s}$, a sharper domain of analyticity, and the behavior of the counting function beyond the current stability window.
+
+\section*{Use of AI tools}
+Generative AI tools (ChatGPT, Codex and Claude) were used in developing the mathematical arguments, checking calculations, auditing proofs and drafting and revising the manuscript.
+
+\Needspace{15\baselineskip}
+\begin{thebibliography}{11}
+\bibitem{alon} N. Alon, J. Balogh, R. Morris and W. Samotij, Counting sum-free sets in abelian groups, \emph{Israel J. Math.} \textbf{199} (2014), 309--344, \href{https://doi.org/10.1007/s11856-013-0067-y}{doi:10.1007/s11856-013-0067-y}.
+\bibitem{bedert} B. Bedert, On a problem of Erd\H{o}s and S\'ark\"ozy about sequences with no term dividing the sum of two larger terms, arXiv:2301.07065 (2023), \url{https://arxiv.org/abs/2301.07065}.
+\bibitem{catalogue} T. F. Bloom, Erd\H{o}s Problems, Problem 13, \url{https://www.erdosproblems.com/13}.
+\bibitem{es} P. Erd\H{o}s and A. S\'ark\"ozy, On the divisibility properties of sequences of integers, \emph{Proc. London Math. Soc.} (3) \textbf{21} (1970), 97--101, \href{https://doi.org/10.1112/plms/s3-21.1.97}{doi:10.1112/plms/s3-21.1.97}.
+\bibitem{erdos} P. Erd\H{o}s, Some of my forgotten problems in number theory, \emph{Hardy--Ramanujan J.} \textbf{15} (1992), 34--50, \href{https://doi.org/10.46298/hrj.1992.125}{doi:10.46298/hrj.1992.125}.
+\bibitem{jordan} Jordan, Erd\H{o}s 13---general, formalized proof reported at Conjectures.io (2026).\par\noindent\url{https://conjectures.io/results/508d0713-66a9-4569-9161-a347994d2807}.
+\bibitem{li} S. Li, Counting numerical semigroups by Frobenius number, multiplicity, and depth, \emph{Combinatorial Theory} \textbf{3} (3) (2023), article 6, \href{https://doi.org/10.5070/C63362789}{doi:10.5070/C63362789}.
+\bibitem{poletti} P. Poletti, Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half, preprint (2026).\par\noindent\url{https://www.alphaxiv.org/abs/2612.divisible-sum-free-extremal-configurations}.
+\bibitem{poletti2} P. Poletti, Effective density descent and eventual sharpness for large-arity divisibility sets, alphaXiv preprint (2026).\par\noindent\url{https://www.alphaxiv.org/abs/2612.large-arity-divisibility-density-descent}.
+\bibitem{rosales} J. C. Rosales and P. A. Garc\'ia-S\'anchez, \emph{Numerical Semigroups}, Developments in Mathematics 20, Springer, New York, 2009, \href{https://doi.org/10.1007/978-1-4419-0160-6}{doi:10.1007/978-1-4419-0160-6}.
+\bibitem{singhal} D. Singhal, Distribution of genus among numerical semigroups with fixed Frobenius number, \emph{Semigroup Forum} \textbf{104} (2022), 704--723, \href{https://doi.org/10.1007/s00233-022-10282-6}{doi:10.1007/s00233-022-10282-6}.
+\end{thebibliography}
+\end{document}
