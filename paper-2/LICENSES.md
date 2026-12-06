@@ -30,7 +30,7 @@ The SHA-256 digests in [SHA256SUMS](SHA256SUMS) remain unchanged. The original
 code and certificate data are licensed by this separate notice so that the
 exact audited bytes need not be modified.
 
-The grant covers only rights held by the author in the listed files. It does
-not relicense third-party material, the manuscript PDF or LaTeX source, other
-papers, or other repository content. Existing third-party terms and
-attributions, if any, remain applicable.
+The supplement grant covers only rights held by the author in the listed files.
+The original manuscript PDF and LaTeX source are separately made available under
+CC BY 4.0 in [the repository rights notice](../RIGHTS.md), including the exact
+R4 edition at the audited commit. No third-party rights are relicensed.

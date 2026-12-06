@@ -16,6 +16,13 @@ This collection concerns the exact-r variant of [Erdős Problem 13](https://www.
 - **Paper 2:** eventual global sharpness for r ≥ 16, with an effective threshold; combines finite rational exclusion with density descent. Included in the [Erdős Problems AI library](https://github.com/plasma-ai/erdos/tree/main/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets), which independently reproduced all 177 rational certificates.
 - **Paper 3:** near-extremal enumeration, numerical semigroups and analytic counting limits.
 
+## Archive and evidence
+
+- [Result statements, dependencies and external evidence](RESULTS.md)
+- [Frozen asset checksum manifest](ARCHIVE-SHA256SUMS)
+- [Reproducibility and release conventions](REPRODUCIBILITY.md)
+- [Citation metadata](CITATION.cff) and [file-specific rights](RIGHTS.md)
+
 ## Reproduce Paper 2
 
 The frozen bank and verifier identified by SHA-256 in the manuscript are provided in [paper-2/](paper-2/).
@@ -37,4 +44,4 @@ All three articles are AI-assisted preprints. AI use is disclosed in the manuscr
 
 See [BibTeX references](publications.bib). Cite the corresponding preprint and, when using the certificate files, the specific Git commit of this repository.
 
-Paper 1 is available under CC BY 4.0 through Zenodo. The Paper 2 reproducibility supplement has file-specific open licenses: Apache-2.0 for the original verifier and CC-BY-4.0 for the original certificate data and verification results. See [the license notice](paper-2/LICENSES.md), which also covers the identical audited files at the pinned commit. Other materials retain their respective terms; there is no repository-wide license grant.
+Paper 1 is available under CC BY 4.0 through Zenodo. The Paper 2 reproducibility supplement has file-specific open licenses: Apache-2.0 for the original verifier and CC-BY-4.0 for the original certificate data and verification results. See [the license notice](paper-2/LICENSES.md), which also covers the identical audited files at the pinned commit. The original published editions of Papers 2 and 3 and their identified manuscript sources are also CC BY 4.0. See [RIGHTS.md](RIGHTS.md) for the scope and exclusions; the original verifier remains Apache-2.0.

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the specific preprint and the frozen repository revision when using this collection."
+title: "Exact-r divisibility sets: preprints and reproducibility materials"
+type: dataset
+authors:
+  - family-names: Poletti
+    given-names: Pablo
+    orcid: "https://orcid.org/0009-0007-7316-868X"
+repository-code: "https://github.com/PabloPoletti/Erdos-13"
+url: "https://github.com/PabloPoletti/Erdos-13"
+abstract: "Public preprints and reproducibility materials for the exact-r variant of Erdős Problem 13. File-specific licenses are documented in RIGHTS.md."
+keywords:
+  - combinatorial number theory
+  - divisibility
+  - extremal sets
+  - rational certificates
