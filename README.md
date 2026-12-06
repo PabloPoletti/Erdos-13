@@ -13,7 +13,7 @@ This collection concerns the exact-r variant of [Erdős Problem 13](https://www.
 | 3 · 2026-12-04 | Enumeration and analytic limits for near-extremal divisibility sets in the upper half | [alphaXiv and PDF](https://www.alphaxiv.org/abs/2612.near-extremal-divisibility-set-enumeration) · [LaTeX source](paper-3/Poletti-near-extremal-R7.tex) · [Details](paper-3/) |
 
 - **Paper 1:** sharp upper-half bounds, extremal configurations and stability for r ≥ 3. Included in the [Erdős Problems AI library](https://github.com/plasma-ai/erdos/tree/main/library/integer_sequences/poletti_2026_sharp_bounds_extremal_configurations_divisible_sum_free_sets_upper_half).
-- **Paper 2:** eventual global sharpness for r ≥ 16, with an effective threshold; combines finite rational exclusion with density descent.
+- **Paper 2:** eventual global sharpness for r ≥ 16, with an effective threshold; combines finite rational exclusion with density descent. Included in the [Erdős Problems AI library](https://github.com/plasma-ai/erdos/tree/main/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets), which independently reproduced all 177 rational certificates.
 - **Paper 3:** near-extremal enumeration, numerical semigroups and analytic counting limits.
 
 ## Reproduce Paper 2
@@ -37,4 +37,4 @@ All three articles are AI-assisted preprints. AI use is disclosed in the manuscr
 
 See [BibTeX references](publications.bib). Cite the corresponding preprint and, when using the certificate files, the specific Git commit of this repository.
 
-Paper 1 is available under CC BY 4.0 through Zenodo. The other manuscripts retain their respective publication terms; no additional blanket license is asserted for the code or data. Please consult the author for licensing questions.
+Paper 1 is available under CC BY 4.0 through Zenodo. The Paper 2 reproducibility supplement has file-specific open licenses: Apache-2.0 for the original verifier and CC-BY-4.0 for the original certificate data and verification results. See [the license notice](paper-2/LICENSES.md), which also covers the identical audited files at the pinned commit. Other materials retain their respective terms; there is no repository-wide license grant.

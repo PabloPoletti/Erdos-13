@@ -20,6 +20,10 @@ The two frozen files are byte-identical to the files identified by SHA-256 in th
 
 The certificate check is only the finite component of the mathematical proof. It does not establish the rest of the argument automatically, constitute peer review, or amount to a Lean kernel verification.
 
+## Independent verification
+
+The [Erdős Problems AI library](https://github.com/plasma-ai/erdos/tree/main/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets) records an independent exact-rational checker written from Lemma 3 of the manuscript. Its report confirms all 177 certificates and the same margins and coverage. The independent computation and mathematical reading do not constitute peer review or a complete Lean proof.
+
 ## Citation and rights
 
-Cite the preprint and this repository's specific commit when using the supplement. The manuscript's own licensing terms apply. No new blanket license is asserted for the code or data.
+Cite the preprint and this repository's specific commit when using the supplement. The original verifier is licensed under Apache-2.0; the original certificate bank and verification results are licensed under CC-BY-4.0. See [LICENSES.md](LICENSES.md) for the exact file scope, legal terms, attribution, and application to the audited edition. The manuscript PDF and LaTeX source retain their existing publication terms.
