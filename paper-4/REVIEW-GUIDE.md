@@ -12,7 +12,7 @@ The [E0013 record](https://github.com/plasma-ai/erdos/blob/80314a4cda50ffcfe1898
 
 ## Results, in the paper's notation
 
-**Theorem 1 (pp. 1–2; proof pp. 9–10).** Property P_r means that no member divides a sum of exactly r strictly larger members of the set, with repetitions allowed. Fix r in {13,14,15}. For a set A with actual maximum M >= M_star(r) and size at least (1/(r+1) - epsilon_r)M, the theorem states A lies entirely in (M/2,M]. In particular its size is at most ceil(M/(r+1)). At fixed maximum M >= M_star, equality is attained by [f+1,M], and also [f,M] minus {M-1} if M is congruent to r modulo r+1, where f = floor(rM/(r+1)). In the stated density range there are at most 2d+1 holes in [min A,M], where d = ceil(M/(r+1)) - |A|. For integer N >= (r+1)M_star the maximum size over P_r subsets of [1,N] is exactly ceil(N/(r+1)). The explicit constants are sufficient, not optimal.
+**Theorem 1 (pp. 1–2; proof p. 9).** Property P_r means that no member divides a sum of exactly r strictly larger members of the set, with repetitions allowed. Fix r in {13,14,15}. For a set A with actual maximum M >= M_star(r) and size at least (1/(r+1) - epsilon_r)M, the theorem states A lies entirely in (M/2,M]. In particular its size is at most ceil(M/(r+1)). At fixed maximum M >= M_star, equality is attained by [f+1,M], and also [f,M] minus {M-1} if M is congruent to r modulo r+1, where f = floor(rM/(r+1)). In the stated density range there are at most 2d+1 holes in [min A,M], where d = ceil(M/(r+1)) - |A|. For integer N >= (r+1)M_star the maximum size over P_r subsets of [1,N] is exactly ceil(N/(r+1)). The explicit constants are sufficient, not optimal.
 
 | r | epsilon_r | Ambient threshold (r+1)M_star |
 |---|---|---|
