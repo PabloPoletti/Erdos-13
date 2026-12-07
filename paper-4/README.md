@@ -18,3 +18,5 @@ Author-side frozen replay (Node 22.23.5, Python 3.12.3): 13/13 input hashes, 861
 [Exact frozen supplement](https://github.com/PabloPoletti/Erdos-13/tree/ceb8257a245cadb57dcc03e8112b088296c026c3/paper-4/release-supplement). The companion Paper 2 has [external computational evidence](../EXTERNAL-EVIDENCE.md); this is not an assessment of Paper 4.
 
 The exact PDF to be deposited is 421057 bytes, with 11 pages. The final distribution package contains the PDF, TeX, exact reproduction ZIP, rights notices and checksum manifest. The PDF has been deposited; the SHA-256 above identifies the author-side file supplied for deposit. All six file sizes and MD5 checksums published by Zenodo were matched against the author-side distribution package. ORCID lists the preprint with DataCite as source. The [local PDF mirror](Poletti-intermediate-arity.pdf) was downloaded from Zenodo and verified against both the expected SHA-256 and MD5. Cross-platform identity with alphaXiv is not yet established.
+
+[Author-supplied review guide](REVIEW-GUIDE.md): exact result statements, dependencies and finite-check entry points, not an independent review.
