@@ -24,3 +24,5 @@ third-party material, third-party evidence, software with separate terms, other
 works or unpublished research. The publication platforms' own terms remain
 applicable. No modification of the mathematical manuscript or certificate bytes
 is implied by this notice.
+
+Paper 4: see [file-specific rights](paper-4/LICENSES.md) for the newly released supplement and associated version 1.0 manuscript. The original author-owned verifier scripts are Apache-2.0.
