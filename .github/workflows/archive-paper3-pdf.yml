@@ -1,0 +1,89 @@
+name: Archive exact Paper 3 Zenodo PDF
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/archive-paper3-pdf.yml'
+permissions:
+  contents: write
+concurrency:
+  group: paper3-pdf-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download frozen public file and verify against Zenodo metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p paper-3
+          curl --proto '=https' --fail --location --retry 2 --max-time 60 'https://zenodo.org/api/records/24943248/files/2612.near-extremal-divisibility-set-enumeration.pdf/content' -o "$RUNNER_TEMP/paper3.pdf"
+          python3 - <<'PY'
+          import hashlib, pathlib, os
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'paper3.pdf'
+          b = p.read_bytes()
+          assert b.startswith(b'%PDF-') and len(b) == 477097, 'Unexpected file type or size'
+          assert hashlib.md5(b).hexdigest() == '13a532e8564610e93077982d58be3379', 'Zenodo checksum mismatch'
+          print('ZENODO PDF SIZE AND MD5 PASS')
+          print('SHA256', hashlib.sha256(b).hexdigest())
+          PY
+          # Optional independent retrieval of the alphaXiv edition. A failed
+          # retrieval must not be confused with an equality or inequality result.
+          if curl --proto '=https' --fail --location --max-time 30 'https://www.alphaxiv.org/pdf/2612.near-extremal-divisibility-set-enumeration' -o "$RUNNER_TEMP/alpha.pdf"; then
+            python3 - <<'PY'
+          import pathlib, os, hashlib
+          t = pathlib.Path(os.environ['RUNNER_TEMP'])
+          a = (t/'alpha.pdf').read_bytes()
+          b = (t/'paper3.pdf').read_bytes()
+          status = 'IDENTICAL' if a == b else ('DIFFERENT' if a.startswith(b'%PDF-') else 'UNAVAILABLE')
+          (t/'comparison.txt').write_text(status)
+          print('ALPHAXIV COMPARISON:', status)
+          PY
+          else
+            echo UNAVAILABLE > "$RUNNER_TEMP/comparison.txt"
+          fi
+          python3 - <<'PY'
+          import pathlib, hashlib, os
+          t = pathlib.Path(os.environ['RUNNER_TEMP'])
+          b = (t/'paper3.pdf').read_bytes()
+          target = pathlib.Path('paper-3/2612.near-extremal-divisibility-set-enumeration.pdf')
+          if target.exists() and target.read_bytes() != b:
+              raise SystemExit('Refusing to replace a different PDF')
+          target.write_bytes(b)
+          h = hashlib.sha256(b).hexdigest()
+          manifest = pathlib.Path('ARCHIVE-SHA256SUMS')
+          lines = [x for x in manifest.read_text().splitlines() if not x.endswith('  '+str(target))]
+          manifest.write_text('\n'.join(lines+[h+'  '+str(target)])+'\n')
+          status = (t/'comparison.txt').read_text().strip()
+          desc = {'IDENTICAL':'The independently downloaded alphaXiv PDF was byte-identical to the Zenodo PDF.', 'DIFFERENT':'The retrieved alphaXiv PDF differed in bytes from Zenodo; no equivalence of editions is asserted.', 'UNAVAILABLE':'The alphaXiv binary could not be independently retrieved; cross-platform byte identity remains unverified.'}[status]
+          evidence = f'# Paper 3 PDF archival evidence\n\nSource: https://doi.org/10.5281/zenodo.24943248\n\nFile: {target.name}\n\nSize: 477097 bytes. Zenodo MD5: 13a532e8564610e93077982d58be3379 (checked against downloaded bytes).\n\nSHA-256: {h}\n\n{desc}\n\nNo recompilation or alteration of the deposited PDF. No whole-proof verification claim.\n'
+          pathlib.Path('paper-3/PDF-ARCHIVE.md').write_text(evidence)
+          p = pathlib.Path('README.md')
+          s = p.read_text().replace('[PDF (Zenodo)](https://zenodo.org/records/24943248/files/2612.near-extremal-divisibility-set-enumeration.pdf?download=1)', '[PDF](paper-3/'+target.name+')')
+          p.write_text(s)
+          p = pathlib.Path('paper-3/README.md')
+          s = p.read_text().replace('- [PDF archived on Zenodo]', '- [Local PDF mirror]('+target.name+') · [Archival evidence](PDF-ARCHIVE.md)\n- [PDF archived on Zenodo]').replace('Its binary comparison to alphaXiv and local mirroring are not yet confirmed.', 'The Zenodo PDF is mirrored locally and its published checksum is verified. '+desc).replace('no byte identity with alphaXiv is asserted until independently checked.', 'See [PDF archival evidence](PDF-ARCHIVE.md) for the cross-platform comparison.')
+          p.write_text(s)
+          p = pathlib.Path('REPRODUCIBILITY.md')
+          s = p.read_text().replace('local PDF\nmirroring and cross-platform byte identity remain to be confirmed.', 'the local PDF mirror matches the Zenodo checksum. See [PDF archival evidence](paper-3/PDF-ARCHIVE.md) for the alphaXiv comparison.')
+          p.write_text(s)
+          p = pathlib.Path('PUBLICATIONS.md')
+          s = p.read_text().replace('Cross-platform byte identity with alphaXiv is not yet established.', 'The PDF is mirrored locally with the verified Zenodo checksum and a SHA-256 entry. '+desc+' See [archival evidence](paper-3/PDF-ARCHIVE.md).')
+          p.write_text(s)
+          PY
+          sha256sum -c ARCHIVE-SHA256SUMS
+      - name: Commit verified archive only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper-3/2612.near-extremal-divisibility-set-enumeration.pdf paper-3/PDF-ARCHIVE.md paper-3/README.md README.md ARCHIVE-SHA256SUMS PUBLICATIONS.md REPRODUCIBILITY.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive exact Zenodo Paper 3 PDF and record checksum evidence"
+          git push origin HEAD:main
