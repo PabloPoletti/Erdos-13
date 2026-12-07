@@ -17,3 +17,5 @@ Compared exact local distribution package files to the published Zenodo file siz
 
 6/6 match. Local PDF SHA-256: 4a3a1a4500db420c71f9ecc2648baa5ad367daf1ff3ac03929b9ca5418c11a55. No mathematical replay repeated. This is a deposit integrity check, not independent whole-theorem verification. No email to Andrew sent.
 
+
+Zenodo PDF downloaded independently and verified against the expected SHA-256 and MD5; mirrored in this directory.
