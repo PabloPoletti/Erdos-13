@@ -12,7 +12,7 @@ Updated 2026-12-07. All three version 1.0 preprints are publicly deposited, with
 
 ## Archival integrity
 
-Paper 1 PDF and the six scientific assets of Paper 2 were compared to Zenodo's published MD5 checksums in the author-side archive audit. Paper 3 TeX and rights notice also match the corresponding archived checksums; its README is an earlier documentation revision. Paper 3 PDF is permanently available from [Zenodo](https://zenodo.org/records/24943248/files/2612.near-extremal-divisibility-set-enumeration.pdf?download=1) (477097 bytes, MD5 `13a532e8564610e93077982d58be3379` as reported by Zenodo). Cross-platform byte identity with alphaXiv is not yet established. The [local SHA256 manifest](ARCHIVE-SHA256SUMS) covers only files present in the repository. No mathematical artifact has been replaced.
+Paper 1 PDF and the six scientific assets of Paper 2 were compared to Zenodo's published MD5 checksums in the author-side archive audit. Paper 3 TeX and rights notice also match the corresponding archived checksums; its README is an earlier documentation revision. Paper 3 PDF is permanently available from [Zenodo](https://zenodo.org/records/24943248/files/2612.near-extremal-divisibility-set-enumeration.pdf?download=1) (477097 bytes, MD5 `13a532e8564610e93077982d58be3379` as reported by Zenodo). The PDF is mirrored locally with the verified Zenodo checksum and a SHA-256 entry. The alphaXiv binary could not be independently retrieved; cross-platform byte identity remains unverified. See [archival evidence](paper-3/PDF-ARCHIVE.md). The [local SHA256 manifest](ARCHIVE-SHA256SUMS) covers only files present in the repository. No mathematical artifact has been replaced.
 
 ## Citation relationships
 
