@@ -11,14 +11,15 @@ This collection concerns the exact-r variant of [Erdős Problem 13](https://www.
 | 1 · 2026-12-02 | Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half | [PDF](paper-1/Poletti-sharp-bounds.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24760882) · [alphaXiv](https://www.alphaxiv.org/abs/2612.divisible-sum-free-extremal-configurations) · [Details](paper-1/) |
 | 2 · 2026-12-04 | Effective density descent and eventual sharpness for large-arity divisibility sets | [PDF](paper-2/Poletti-density-descent-R4.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24942002) · [alphaXiv](https://www.alphaxiv.org/abs/2612.large-arity-divisibility-density-descent) · [Reproducibility](paper-2/) |
 | 3 · 2026-12-04 | Enumeration and analytic limits for near-extremal divisibility sets in the upper half | [PDF](paper-3/2612.near-extremal-divisibility-set-enumeration.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24943248) · [alphaXiv](https://www.alphaxiv.org/abs/2612.near-extremal-divisibility-set-enumeration) · [LaTeX source](paper-3/Poletti-near-extremal-R7.tex) · [Details](paper-3/) |
+| 4 · 2026-12-07 | Eventual sharpness for divisibility sets of intermediate arity | [Zenodo DOI](https://doi.org/10.5281/zenodo.24946919) · [alphaXiv](https://www.alphaxiv.org/abs/2612.intermediate-arity-divisibility-sets) · [Reproducibility](paper-4/) |
 
 - **Paper 1:** sharp upper-half bounds, extremal configurations and stability for r ≥ 3. Included in the [Erdős Problems AI library](https://github.com/plasma-ai/erdos/tree/main/library/integer_sequences/poletti_2026_sharp_bounds_extremal_configurations_divisible_sum_free_sets_upper_half).
 - **Paper 2:** eventual global sharpness for r ≥ 16, with an effective threshold; combines finite rational exclusion with density descent. Included in the [Erdős Problems AI library](https://github.com/plasma-ai/erdos/tree/main/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets), which independently reproduced all 177 rational certificates.
 - **Paper 3:** near-extremal enumeration, numerical semigroups and analytic counting limits.
 
-- **Paper 4:** eventual exact sharpness for r = 13, 14, 15, with fixed-maximum stability and equality classification. [Manuscript source and frozen supplement](paper-4/). Zenodo and alphaXiv deposit identifiers pending.
+- **Paper 4:** eventual exact sharpness for r = 13, 14, 15, with fixed-maximum stability and equality classification. [Manuscript source and frozen supplement](paper-4/). [Zenodo DOI](https://doi.org/10.5281/zenodo.24946919) · [alphaXiv](https://www.alphaxiv.org/abs/2612.intermediate-arity-divisibility-sets).
 
-Papers 1–3 are deposited in Zenodo, have registered version-specific DOIs, and are listed as separate preprints in the author's ORCID record.
+All four preprints are deposited in Zenodo and have registered version-specific DOIs. Papers 1–3 are listed in the author's ORCID record; Paper 4 ORCID import is pending.
 
 ## External evidence
 
