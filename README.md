@@ -19,7 +19,7 @@ This collection concerns the exact-r variant of [Erdős Problem 13](https://www.
 
 - **Paper 4:** eventual exact sharpness for r = 13, 14, 15, with fixed-maximum stability and equality classification. [Manuscript source and frozen supplement](paper-4/). [Zenodo DOI](https://doi.org/10.5281/zenodo.24946919) · [alphaXiv](https://www.alphaxiv.org/abs/2612.intermediate-arity-divisibility-sets).
 
-All four preprints are deposited in Zenodo and have registered version-specific DOIs. Papers 1–3 are listed in the author's ORCID record; Paper 4 ORCID import is pending.
+All four preprints are deposited in Zenodo and have registered version-specific DOIs. All four are listed as separate preprints in the author's ORCID record; Paper 4 was imported from DataCite.
 
 ## External evidence
 

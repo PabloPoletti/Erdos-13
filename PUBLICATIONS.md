@@ -1,6 +1,6 @@
 # Publication register
 
-Updated 2026-12-07. All four version 1.0 preprints have active DataCite DOIs. Papers 1–3 are distinct public ORCID works; Paper 4 import is pending. These are preprints, not peer-reviewed publications.
+Updated 2026-12-07. All four version 1.0 preprints have active DataCite DOIs. All four are distinct public ORCID preprints; Paper 4 was imported by DataCite. These are preprints, not peer-reviewed publications.
 
 | Paper | First publication | Version-specific DOI | Concept DOI | External evidence |
 |---|---|---|---|---|
@@ -23,4 +23,4 @@ All future public editions should follow [the release protocol](REPRODUCIBILITY.
 
 ## Paper 4 — 2026-12-07 publication
 
-[Eventual sharpness for divisibility sets of intermediate arity](paper-4/), version 1.0. Public frozen supplement and final TeX. [Zenodo DOI](https://doi.org/10.5281/zenodo.24946919), [alphaXiv](https://www.alphaxiv.org/abs/2612.intermediate-arity-divisibility-sets). DataCite findable; metadata confirms all three cited companion DOIs and the pinned supplement. Zenodo file endpoint timed out during this audit; binary archive comparison pending. Paper 4 cites Papers 1, 2 and 3; Paper 3 is a consequence/application, not a premise of Paper 4. No external review of Paper 4 claimed. See [external evidence for Papers 1–2](EXTERNAL-EVIDENCE.md).
+[Eventual sharpness for divisibility sets of intermediate arity](paper-4/), version 1.0. Public frozen supplement and final TeX. [Zenodo DOI](https://doi.org/10.5281/zenodo.24946919), [alphaXiv](https://www.alphaxiv.org/abs/2612.intermediate-arity-divisibility-sets). DataCite findable; metadata confirms all three cited companion DOIs and the pinned supplement. On 2026-12-07, the six Zenodo file sizes and MD5 checksums matched the author's exact distribution package. Independent binary comparison to alphaXiv remains pending. Paper 4 cites Papers 1, 2 and 3; Paper 3 is a consequence/application, not a premise of Paper 4. No external review of Paper 4 claimed. See [external evidence for Papers 1–2](EXTERNAL-EVIDENCE.md).
