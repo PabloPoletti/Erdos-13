@@ -1,8 +1,10 @@
 # Paper 2 — Reproducibility supplement
 
-Pablo Poletti (2026), *Effective density descent and eventual sharpness for large-arity divisibility sets*. [Preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.large-arity-divisibility-density-descent) · [R4 manuscript PDF](Poletti-density-descent-R4.pdf).
+Pablo Poletti (2026), *Effective density descent and eventual sharpness for large-arity divisibility sets*. [Preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.large-arity-divisibility-density-descent) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24942002) · [R4 manuscript PDF](Poletti-density-descent-R4.pdf).
 
 The preprint derives eventual sharpness and a fixed-maximum stability and equality classification for the exact-r formulation with r ≥ 16, with an effective sufficient threshold. Its proof uses the upper-half theorem of Paper 1 and attributes residue trimming, translation exits and repeated cores to Jordan's work.
+
+The [Zenodo deposit](https://doi.org/10.5281/zenodo.24942002) archives the manuscript and the full reproducibility supplement. Its published MD5 checksums match the six scientific assets in this repository (PDF, TeX, certificate bank, verifier, verification results and SHA256SUMS).
 
 ## Reproduce the finite verification
 

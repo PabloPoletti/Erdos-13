@@ -49,8 +49,9 @@ load-bearing certificate bank.
 Paper 1 has an existing transcription in the external library (see its card).
 Paper 2 has a PDF and its complete LaTeX source here; a separately checked
 PDF-faithful Markdown transcription is not yet included. Paper 3's authoritative
-PDF remains at its alphaXiv record: the local R7 LaTeX is identified by checksum,
-but the public PDF bytes have not been mirrored and checked against that record.
+PDF is now permanently archived in [Zenodo](https://doi.org/10.5281/zenodo.24943248) as well as
+linked from alphaXiv. The local R7 LaTeX is identified by checksum; local PDF
+mirroring and cross-platform byte identity remain to be confirmed.
 Do not describe either omission as complete archival reproduction.
 
 Future publications should follow this checklist before any request for external

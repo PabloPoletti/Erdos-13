@@ -3,15 +3,17 @@
 Pablo Poletti (4 December 2026), *Enumeration and analytic limits for near-extremal divisibility sets in the upper half*.
 
 - [Published preprint and PDF on alphaXiv](https://www.alphaxiv.org/abs/2612.near-extremal-divisibility-set-enumeration)
+- [Zenodo DOI](https://doi.org/10.5281/zenodo.24943248)
+- [PDF archived on Zenodo](https://zenodo.org/records/24943248/files/2612.near-extremal-divisibility-set-enumeration.pdf?download=1)
 - [LaTeX manuscript (R7)](Poletti-near-extremal-R7.tex)
 
 This article develops exact boundary-pattern enumeration, eventual counting polynomials, a numerical-semigroup representation, and an analytic counting limit for near-extremal sets. It also describes the transfer to unrestricted sets in a reduced window using the companion Paper 2. The proofs do not require computational certificates; finite computations evaluate illustrative coefficients.
 
-The linked alphaXiv record is the authoritative published edition. The LaTeX source is the recovered R7 manuscript; a local mirror of the published PDF is not yet included. The preprint is AI-assisted and has not undergone independent academic peer review.
+The alphaXiv record and Zenodo deposit provide public access to the preprint. The LaTeX source is the recovered R7 manuscript. Zenodo records the archived PDF as 477097 bytes, MD5 13a532e8564610e93077982d58be3379. Its binary comparison to alphaXiv and local mirroring are not yet confirmed. The preprint is AI-assisted and has not undergone independent academic peer review.
 
 ## Archive and rights
 
-The author grants CC BY 4.0 for the original published preprint and the R7 source; see [RIGHTS.md](../RIGHTS.md). The R7 source checksum is in [the archive manifest](../ARCHIVE-SHA256SUMS). The public PDF is linked above, not mirrored here; no public-PDF byte identity is asserted for the recovered source.
+The author grants CC BY 4.0 for the original published preprint and the R7 source; see [RIGHTS.md](../RIGHTS.md). The R7 source checksum is in [the archive manifest](../ARCHIVE-SHA256SUMS). The PDF is permanently deposited on Zenodo; no byte identity with alphaXiv is asserted until independently checked.
 
 The exact boundary formula is Theorem 1; the fixed-deficit leading terms,
 coefficient algorithm, semigroup formula and analytic counting limit are

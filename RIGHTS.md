@@ -6,8 +6,8 @@ The author makes the following original public materials available under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/):
 
 - Paper 1: the [Zenodo edition](https://doi.org/10.5281/zenodo.24760882), including the identical PDF in this repository, under its existing license.
-- Paper 2: the published preprint, including the exact R4 PDF and LaTeX source in [paper-2/](paper-2/). The [file-specific supplement notice](paper-2/LICENSES.md) also covers the certificate data and verification results.
-- Paper 3: the [published alphaXiv preprint](https://www.alphaxiv.org/abs/2612.near-extremal-divisibility-set-enumeration) and the R7 LaTeX source in [paper-3/](paper-3/).
+- Paper 2: the [Zenodo edition](https://doi.org/10.5281/zenodo.24942002), including the exact R4 PDF and LaTeX source in [paper-2/](paper-2/). The [file-specific supplement notice](paper-2/LICENSES.md) also covers the certificate data and verification results.
+- Paper 3: the [Zenodo edition](https://doi.org/10.5281/zenodo.24943248) and [published alphaXiv preprint](https://www.alphaxiv.org/abs/2612.near-extremal-divisibility-set-enumeration) and the R7 LaTeX source in [paper-3/](paper-3/).
 - Original explanatory documentation and bibliographic metadata in this public repository.
 
 The grant covers these identified editions, including their identical copies at
