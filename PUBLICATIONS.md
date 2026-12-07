@@ -19,3 +19,7 @@ Paper 1 PDF and the six scientific assets of Paper 2 were compared to Zenodo's p
 Paper 2 cites Paper 1; Paper 3 cites Papers 1 and 2. DataCite records these relations. Use version-specific DOIs for the exact editions. [BibTeX](publications.bib) and [result/evidence scope](RESULTS.md).
 
 All future public editions should follow [the release protocol](REPRODUCIBILITY.md). Nothing in this register asserts that unpublished results have been released.
+
+## Paper 4 — 2026-12-07 public source release
+
+[Eventual sharpness for divisibility sets of intermediate arity](paper-4/), version 1.0. Public frozen supplement and final TeX. The exact final PDF is prepared for deposit; Zenodo DOI and alphaXiv URL not yet assigned. Paper 4 cites Papers 1, 2 and 3; Paper 3 is a consequence/application, not a premise of Paper 4. No external review of Paper 4 claimed. See [external evidence for Papers 1–2](EXTERNAL-EVIDENCE.md).

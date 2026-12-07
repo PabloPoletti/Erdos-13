@@ -21,3 +21,5 @@ The preprint is AI-assisted and not peer reviewed. The library's review is not a
 - [External library card and its transcription/results](https://github.com/plasma-ai/erdos/tree/8d1fd1a4767369ef7be7df3bc669039acae9577e/library/integer_sequences/poletti_2026_sharp_bounds_extremal_configurations_divisible_sum_free_sets_upper_half) (pinned revision).
 - [Independent small-maximum evidence](https://github.com/plasma-ai/erdos/tree/8d1fd1a4767369ef7be7df3bc669039acae9577e/library/integer_sequences/poletti_2026_sharp_bounds_extremal_configurations_divisible_sum_free_sets_upper_half/evidence); this is illustrative, not a proof premise.
 - License: CC BY 4.0, as recorded by the Zenodo DOI; [rights notice](../RIGHTS.md).
+
+See [external bibliographic and reproducibility evidence](../EXTERNAL-EVIDENCE.md) for the scope and direct sources.

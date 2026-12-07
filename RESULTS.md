@@ -13,6 +13,8 @@ original problem.
 | [Paper 2](paper-2/) · [DOI](https://doi.org/10.5281/zenodo.24942002) | For r ≥ 16, Theorem 7 gives an explicit sufficient threshold for the unrestricted eventual exact bound, a fixed-maximum stability statement and equality classification. | Paper 1, Kneser's theorem, and Lemma 3's finite rational exclusion. [External library card](https://github.com/plasma-ai/erdos/tree/8d1fd1a4767369ef7be7df3bc669039acae9577e/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets); [independent evidence](https://github.com/plasma-ai/erdos/tree/8d1fd1a4767369ef7be7df3bc669039acae9577e/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets/evidence). |
 | [Paper 3](paper-3/) · [DOI](https://doi.org/10.5281/zenodo.24943248) | For fixed actual maximum in the upper half and the deficit range in its Theorem 1, exact boundary-pattern enumeration; subsequent results give eventual polynomials, a semigroup formula and an analytic counting limit. | Paper 1; Paper 2 for the restricted global application in Section 6. No computational certificate is a proof premise. Not listed in the external problem record: enumerative rather than an improvement of the exact extremal bound. |
 
+| [Paper 4](paper-4/) | Theorem 1 states eventual exact global sharpness for r = 13, 14, 15; fixed-maximum stability and equality classification. With Paper 2, eventual exact bound for fixed r ≥ 13. Extends Paper 3's counting application to the reduced deficit window for these arities. | Paper 1, Kneser, finite local exclusions and global transfer. Author-side replay 861/861; no independent external whole-paper assessment. |
+
 ## Evidence and limitations
 
 - Paper 1: Erdős Problems AI reports a step-by-step reading of the stated
@@ -27,7 +29,7 @@ original problem.
 - Paper 3: author-side AI-assisted mathematical and computational checks;
   no external whole-paper review is claimed.
 
-All three are AI-assisted preprints, with use of ChatGPT, Codex and Claude
+The manuscripts are AI-assisted preprints, with use of ChatGPT, Codex and Claude
 disclosed in the manuscripts. None is claimed to have undergone academic peer
 review or complete Lean verification. The external library does not assign a
 verified whole-theorem tier to these preprints. No independent-review tier is

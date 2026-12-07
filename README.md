@@ -16,7 +16,13 @@ This collection concerns the exact-r variant of [Erdős Problem 13](https://www.
 - **Paper 2:** eventual global sharpness for r ≥ 16, with an effective threshold; combines finite rational exclusion with density descent. Included in the [Erdős Problems AI library](https://github.com/plasma-ai/erdos/tree/main/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets), which independently reproduced all 177 rational certificates.
 - **Paper 3:** near-extremal enumeration, numerical semigroups and analytic counting limits.
 
-All three preprints are deposited in Zenodo, have registered version-specific DOIs, and are listed as separate preprints in the author's ORCID record.
+- **Paper 4:** eventual exact sharpness for r = 13, 14, 15, with fixed-maximum stability and equality classification. [Manuscript source and frozen supplement](paper-4/). Zenodo and alphaXiv deposit identifiers pending.
+
+Papers 1–3 are deposited in Zenodo, have registered version-specific DOIs, and are listed as separate preprints in the author's ORCID record.
+
+## External evidence
+
+Papers 1 and 2 have source entries in the independently maintained Erdős Problems AI library. For Paper 2, the project independently reproduced the 177 finite rational certificates. [Details, scope and public sources](EXTERNAL-EVIDENCE.md). No external assessment of Paper 4 is claimed.
 
 ## Archive and evidence
 
@@ -41,7 +47,7 @@ The archived run used Node.js v22.23.5 and verified all **177** rational certifi
 
 ## Research status and scope
 
-All three articles are AI-assisted preprints. AI use is disclosed in the manuscripts. They have undergone AI-assisted mathematical and computational audits, not independent academic peer review. No complete Lean proof is claimed for these papers. Only the three preprints and directly associated publication/reproducibility materials are included here.
+The articles are AI-assisted preprints. AI use is disclosed in the manuscripts. They have undergone AI-assisted mathematical and computational audits, not independent academic peer review. No complete Lean proof is claimed for these papers. Only released manuscripts and directly associated publication/reproducibility materials are included here.
 
 ## Citation and rights
 

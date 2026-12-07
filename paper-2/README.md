@@ -33,3 +33,5 @@ Cite the preprint and this repository's specific commit when using the supplemen
 ## Pinned external evidence
 
 The independent [evidence report](https://github.com/plasma-ai/erdos/tree/8d1fd1a4767369ef7be7df3bc669039acae9577e/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets/evidence) and [result pages](https://github.com/plasma-ai/erdos/tree/8d1fd1a4767369ef7be7df3bc669039acae9577e/library/integer_sequences/poletti_2026_effective_density_descent_eventual_sharpness_large_arity_divisibility_sets) identify the exact edition read at [the audited author revision](https://github.com/PabloPoletti/Erdos-13/tree/9ab412dfaed22fb486024634d29e3e467d10ec2d/paper-2). The new licensing notice explicitly applies to these same bytes. The external program is linked, not republished or represented as the author's code.
+
+See [external bibliographic and reproducibility evidence](../EXTERNAL-EVIDENCE.md) for the scope and direct sources.
