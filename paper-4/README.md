@@ -20,3 +20,7 @@ Author-side frozen replay (Node 22.23.5, Python 3.12.3): 13/13 input hashes, 861
 The exact PDF to be deposited is 421057 bytes, with 11 pages. The final distribution package contains the PDF, TeX, exact reproduction ZIP, rights notices and checksum manifest. The PDF has been deposited; the SHA-256 above identifies the author-side file supplied for deposit. All six file sizes and MD5 checksums published by Zenodo were matched against the author-side distribution package. ORCID lists the preprint with DataCite as source. The [local PDF mirror](Poletti-intermediate-arity.pdf) was downloaded from Zenodo and verified against both the expected SHA-256 and MD5. Cross-platform identity with alphaXiv is not yet established.
 
 [Author-supplied review guide](REVIEW-GUIDE.md): exact result statements, dependencies and finite-check entry points, not an independent review.
+
+## Version 1.0 clarification
+
+[Weighted-row dictionary and A2 endpoint arrangement](ROW-DICTIONARY.md) defines the 125 serialized weighted records and clarifies that all pairwise crossings among the ten visits' endpoint lines and the three horizontal lines must be included. This separate note leaves the frozen release, PDF and checksums unchanged.
